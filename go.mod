@@ -10,7 +10,7 @@ require (
 	github.com/jonhadfield/githosts-utils/v2 v2.3.2
 	github.com/slack-go/slack v0.36.0
 	github.com/stretchr/testify v1.12.1
-	gitlab.com/tozd/go/errors v0.11.1
+	gitlab.com/tozd/go/errors v0.12.0
 	gopkg.in/h2non/gock.v1 v1.1.2
 )
 
