@@ -7,7 +7,7 @@ toolchain go1.26.7
 require (
 	github.com/go-co-op/gocron/v2 v2.23.1
 	github.com/hashicorp/go-retryablehttp v0.7.8
-	github.com/jonhadfield/githosts-utils/v2 v2.3.2
+	github.com/jonhadfield/githosts-utils/v2 v2.3.3
 	github.com/slack-go/slack v0.36.0
 	github.com/stretchr/testify v1.12.1
 	gitlab.com/tozd/go/errors v0.12.0
@@ -23,7 +23,7 @@ require (
 	github.com/hashicorp/go-cleanhttp v0.5.2 // indirect
 	github.com/jonboulle/clockwork v0.5.0 // indirect
 	github.com/microsoft/azure-devops-go-api/azuredevops/v7 v7.1.0 // indirect
-	github.com/peterhellberg/link v1.2.0 // indirect
+	github.com/peterhellberg/link v1.3.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/robfig/cron/v3 v3.0.1 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
