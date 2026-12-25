@@ -24,8 +24,8 @@ jobs:
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
         with:
           # Pinned deliberately: "latest" lets an upstream release change the
-          # result with no change to this repo. v2.13.0 is the version the
-          # action last resolved to and passed with.
-          version: v2.13.0
+          # result with no change to this repo. v2.16.0 is required for Go
+          # 1.27.5: v2.13.x cannot decode that toolchain's export data.
+          version: v2.16.0
           args: --timeout=5m -v --config .golangci.yml
           skip-cache: false

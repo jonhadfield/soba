@@ -1,5 +1,8 @@
 ### Unreleased
 
+- Build with Go 1.27.5, clearing the remaining Go standard library vulnerabilities from the 1.26.7 toolchain
+- Bump golangci-lint to v2.16.0 so lint can run against Go 1.27.5
+
 ### 1.5.8 release 2026-12-18
 
 - Bump githosts-utils to v2.3.6, including the fix for [GHSA-fhw3-78h5-85rv](https://github.com/jonhadfield/soba/security/advisories/GHSA-fhw3-78h5-85rv) (encrypt LFS archives when a passphrase is set; harden clone URL and path handling)

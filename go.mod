@@ -1,8 +1,8 @@
 module github.com/jonhadfield/soba
 
-go 1.26.0
+go 1.27.0
 
-toolchain go1.26.7
+toolchain go1.27.5
 
 require (
 	github.com/go-co-op/gocron/v2 v2.23.2

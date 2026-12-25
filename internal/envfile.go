@@ -30,7 +30,8 @@ func GetEnvOrFile(envVar string) (string, bool) {
 
 	cleanPath := filepath.Clean(strings.TrimSpace(filePath))
 
-	f, err := os.Open(cleanPath)
+	// The _FILE path is operator-supplied (Docker/Kubernetes secrets pattern).
+	f, err := os.Open(cleanPath) //nolint:gosec // G703: operator-controlled secret file path
 	if err != nil {
 		if os.IsNotExist(err) {
 			logger.Printf("file %s does not exist", filePath)

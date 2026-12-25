@@ -166,7 +166,7 @@ func TestGitInstalled(t *testing.T) {
 }
 
 func removeContents(dir string) error {
-	d, err := os.Open(filepath.Clean(dir))
+	d, err := os.Open(filepath.Clean(dir)) //nolint:gosec // G703: test backup directory from GIT_BACKUP_DIR or a temp dir
 	if err != nil {
 		return fmt.Errorf("removeContents: %w", err)
 	}
@@ -183,7 +183,7 @@ func removeContents(dir string) error {
 	}
 
 	for _, name := range names {
-		if err = os.RemoveAll(filepath.Clean(filepath.Join(dir, name))); err != nil {
+		if err = os.RemoveAll(filepath.Clean(filepath.Join(dir, name))); err != nil { //nolint:gosec // G703: names come from the test backup directory
 			return fmt.Errorf("removeContents %w", err)
 		}
 	}
@@ -209,9 +209,9 @@ func preflight() {
 		return
 	}
 
-	_, err = os.Stat(filepath.Clean(bud))
+	_, err = os.Stat(filepath.Clean(bud)) //nolint:gosec // G703: GIT_BACKUP_DIR is the operator/test backup path
 	if os.IsNotExist(err) {
-		if err = os.MkdirAll(filepath.Clean(bud), 0o700); err != nil {
+		if err = os.MkdirAll(filepath.Clean(bud), 0o700); err != nil { //nolint:gosec // G703: GIT_BACKUP_DIR is the operator/test backup path
 			panic(err)
 		}
 
@@ -310,12 +310,12 @@ func TestInvalidBundleIsMovedWithRefCompare(t *testing.T) {
 	// create invalid bundle
 	backupDir := os.Getenv(envGitBackupDir)
 	dfDir := path.Join(backupDir, "github.com", goSobaOrg, "repo0")
-	require.NoError(t, os.MkdirAll(filepath.Clean(dfDir), 0o755))
+	require.NoError(t, os.MkdirAll(filepath.Clean(dfDir), 0o755)) //nolint:gosec // G703: path is under the test backup directory
 
 	dfName := "repo0.20200401111111.bundle"
 	dfPath := path.Join(dfDir, dfName)
 
-	_, err := os.OpenFile(filepath.Clean(dfPath), os.O_RDONLY|os.O_CREATE, 0o666)
+	_, err := os.OpenFile(filepath.Clean(dfPath), os.O_RDONLY|os.O_CREATE, 0o666) //nolint:gosec // G703: path is under the test backup directory
 	require.NoError(t, err)
 	require.NoError(t, os.Setenv(envGitHubBackups, "1"))
 	// run
@@ -417,7 +417,7 @@ func TestPublicGithubRepositoryBackupWithBackupsToKeepAsOne(t *testing.T) {
 	// create dummy bundle
 	backupDir := os.Getenv(envGitBackupDir)
 	dfDir := path.Join(backupDir, "github.com", goSobaOrg, "repo0")
-	require.NoError(t, os.MkdirAll(filepath.Clean(dfDir), 0o755))
+	require.NoError(t, os.MkdirAll(filepath.Clean(dfDir), 0o755)) //nolint:gosec // G703: path is under the test backup directory
 	require.NoError(t, os.Setenv(envGitHubBackups, "1"))
 	// run
 	require.NoError(t, Run())
@@ -464,12 +464,12 @@ func TestPublicGithubRepositoryBackupWithBackupsToKeepUnset(t *testing.T) {
 	// create dummy bundle
 	backupDir := os.Getenv(envGitBackupDir)
 	dfDir := path.Join(backupDir, "github.com", goSobaOrg, "repo0")
-	require.NoError(t, os.MkdirAll(filepath.Clean(dfDir), 0o755))
+	require.NoError(t, os.MkdirAll(filepath.Clean(dfDir), 0o755)) //nolint:gosec // G703: path is under the test backup directory
 
 	dfName := "repo0.20200401111111.bundle"
 	dfPath := path.Join(dfDir, dfName)
 
-	_, err := os.OpenFile(filepath.Clean(dfPath), os.O_RDONLY|os.O_CREATE, 0o666)
+	_, err := os.OpenFile(filepath.Clean(dfPath), os.O_RDONLY|os.O_CREATE, 0o666) //nolint:gosec // G703: path is under the test backup directory
 	require.NoError(t, err)
 	// run
 	require.NoError(t, Run())

@@ -105,7 +105,7 @@ func newGitHubMockAPI(t *testing.T, owner, fixtureBaseURL string, names []string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		require.Equal(t, http.MethodPost, r.Method)
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(body)
+		require.NoError(t, json.NewEncoder(w).Encode(body))
 	}))
 	t.Cleanup(srv.Close)
 

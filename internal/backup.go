@@ -494,7 +494,8 @@ func createWorkingDir(backupDIR string) error {
 
 	logger.Println("creating working directory:", workingDIR)
 
-	if mkErr := os.MkdirAll(filepath.Clean(workingDIR), workingDIRMode); mkErr != nil {
+	// GIT_WORKING_DIR and GIT_BACKUP_DIR are operator-chosen paths.
+	if mkErr := os.MkdirAll(filepath.Clean(workingDIR), workingDIRMode); mkErr != nil { //nolint:gosec // G703: operator-controlled working directory
 		return errors.Wrap(mkErr, fmt.Sprintf("failed to create working directory %q", workingDIR))
 	}
 

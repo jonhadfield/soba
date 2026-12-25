@@ -2,10 +2,10 @@ version: 2.1
 jobs:
   build:
     docker:
-      # Must track the toolchain directive in go.mod (go1.26.7), not the go
+      # Must track the toolchain directive in go.mod (go1.27.5), not the go
       # directive. On an older image Go silently downloads a matching toolchain
       # on every build, and would fail outright under GOTOOLCHAIN=local.
-      - image: cimg/go:1.26.7
+      - image: cimg/go:1.27.5
     # The tests read GIT_BACKUP_DIR to decide where to write bundles. The
     # directory below was created but never exported, so anything depending on
     # the variable saw whatever the environment happened to hold.
