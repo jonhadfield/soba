@@ -1,5 +1,7 @@
 ### Unreleased
 
+### 1.5.9 release 2026-12-25
+
 - Build with Go 1.27.5, clearing the remaining Go standard library vulnerabilities from the 1.26.7 toolchain
 - Bump golangci-lint to v2.16.0 so lint can run against Go 1.27.5
 
