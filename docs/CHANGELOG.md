@@ -1,5 +1,10 @@
 ### Unreleased
 
+- Bump githosts-utils to v2.3.7 (verify backups before replacement, keep Git credentials out of clone URLs, and honour encryption changes when refs are unchanged)
+- Document Codeberg backup rotation and LFS in the README, and point Kubernetes, Synology, and Makefile image targets at `ghcr.io/jonhadfield/soba`
+- Install golangci-lint from the Makefile setup target instead of gometalinter
+- Add a Codeberg mock-API backup test and clear Codeberg variables with the rest of the test environment
+
 ### 1.5.9 release 2026-12-25
 
 - Build with Go 1.27.5, clearing the remaining Go standard library vulnerabilities from the 1.26.7 toolchain

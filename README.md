@@ -132,6 +132,7 @@ export BITBUCKET_BACKUPS=7
 export GITEA_BACKUPS=7
 export AZURE_DEVOPS_BACKUPS=7
 export SOURCEHUT_BACKUPS=7
+export CODEBERG_BACKUPS=7
 ```
 
 ## Git LFS
@@ -141,6 +142,7 @@ To include Git LFS objects in your backups, enable it per provider:
 ```bash
 export GITHUB_BACKUP_LFS=yes
 export GITLAB_BACKUP_LFS=yes
+export CODEBERG_BACKUP_LFS=yes
 ```
 
 LFS content is stored in a `*.lfs.tar.gz` file alongside the repository bundle. The Docker image includes `git-lfs`.

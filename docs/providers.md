@@ -398,9 +398,9 @@ _A useful tool for testing cron jobs is [crontab guru](https://crontab.guru/)._
 2. Install Docker from the Synology Package Center
 3. Open Docker and select 'Image'
 4. Select 'Add' from the top menu and choose 'Add From URL'
-5. In 'Repository URL' enter 'jonhadfield/soba', leave other options as default and click 'Add'
+5. In 'Repository URL' enter 'ghcr.io/jonhadfield/soba', leave other options as default and click 'Add'
 6. When it asks to 'Choose Tag' accept the default 'latest' by pressing 'Select'
-7. Select image 'jonhadfield/soba:latest' from the list and click 'Launch' from the top menu
+7. Select image 'ghcr.io/jonhadfield/soba:latest' from the list and click 'Launch' from the top menu
 8. Set 'Container Name' to 'soba' and select 'Advanced Settings'
 9. Check 'Enable auto-restart'
 10. Under 'Volume' select 'Add folder' and choose the directory created in step 1. Set the 'Mount Path' to '/backup'

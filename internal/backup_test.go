@@ -28,6 +28,8 @@ var sobaEnvVarKeys = []string{
 	envGiteaAPIURL, envGiteaToken, envGiteaOrgs, envGiteaCompare, envGiteaBackups,
 	envAzureDevOpsUserName, envAzureDevOpsPAT, envAzureDevOpsOrgs, envAzureDevOpsCompare, envAzureDevOpsBackups,
 	envSourcehutToken, envSourcehutBackups, envSourcehutAPIURL, envSourcehutCompare, envSourcehutBackupLFS,
+	envCodebergToken, envCodebergAPIURL, envCodebergBackups, envCodebergBackupLFS, envCodebergCompare,
+	envCodebergOrgs, envCodebergSkipUserRepos, envCodebergLimitUserOwned,
 }
 
 const (

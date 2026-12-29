@@ -15,7 +15,7 @@ spec:
         spec:
           containers:
           - name: soba
-            image: jonhadfield/soba:latest
+            image: ghcr.io/jonhadfield/soba:latest
             envFrom:
             - secretRef:
                  name: soba

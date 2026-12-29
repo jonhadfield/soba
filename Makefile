@@ -4,14 +4,13 @@ TEST_OPTIONS?=-race -v
 
 setup:
 	go get -u github.com/go-critic/go-critic/...
-	go get -u github.com/alecthomas/gometalinter
 	go get -u golang.org/x/tools/cmd/cover
-	gometalinter --install
+	curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $$(go env GOPATH)/bin v2.16.0
 
 clean:
 	rm -rf ./dist
 
-# This requires credentials are set for all providers!!!
+# Live provider tests skip unless opted in; CI runs go test without provider tokens.
 test:
 	echo 'mode: atomic' > coverage.txt && go list ./... | xargs -n1 -I{} sh -c 'go test -v -timeout=600s -covermode=atomic -coverprofile=coverage.tmp {} && tail -n +2 coverage.tmp >> coverage.txt' && rm coverage.tmp
 
@@ -59,10 +58,10 @@ find-updates:
 	go list -u -m -json all | go-mod-outdated -update -direct
 
 pull-image:
-	docker pull jonhadfield/soba:latest
+	docker pull ghcr.io/jonhadfield/soba:latest
 
 scan-image: pull-image
-	trivy image jonhadfield/soba:latest
+	trivy image ghcr.io/jonhadfield/soba:latest
 
 build-latest-docker-tag:
 	docker build --build-arg="TAG=$(LATEST_TAG)" -f ./docker/Dockerfile -t soba ./docker
