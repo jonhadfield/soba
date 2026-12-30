@@ -1,9 +1,11 @@
 ### Unreleased
 
 - Bump githosts-utils to v2.3.7 (verify backups before replacement, keep Git credentials out of clone URLs, and honour encryption changes when refs are unchanged)
+- Bump githosts-utils to v2.3.8 (paginate GitHub organisation discovery, back up all configured Azure DevOps organisations, report repository authentication failures, and collect every Bitbucket backup result)
 - Document Codeberg backup rotation and LFS in the README, and point Kubernetes, Synology, and Makefile image targets at `ghcr.io/jonhadfield/soba`
 - Install golangci-lint from the Makefile setup target instead of gometalinter
 - Add a Codeberg mock-API backup test and clear Codeberg variables with the rest of the test environment
+- Document that Azure DevOps can back up more than one organisation
 
 ### 1.5.9 release 2026-12-25
 

@@ -76,8 +76,7 @@ If both the variable and `_FILE` version are set, the variable takes precedence.
 
 ### Returning organisations' repositories
 
-An organisation must be specified using environment variable `AZURE_DEVOPS_ORGS` in order for soba to discover the projects and their repos.
-_Note: Only a single organisation is currently supported._
+Specify one or more organisations with `AZURE_DEVOPS_ORGS` as a comma-separated list so soba can discover the projects and their repos. The PAT needs access to each listed organisation.
 
 ### Repo/Bundle comparison method
 
@@ -411,7 +410,7 @@ _A useful tool for testing cron jobs is [crontab guru](https://crontab.guru/)._
 13. Also under 'Environment' click '+' to add the relevant provider specific configuration:
     - **variable** AZURE_DEVOPS_USERNAME **Value**
     - **variable** AZURE_DEVOPS_PAT **Value**
-    - **variable** AZURE_DEVOPS_ORGS **Value**
+    - **variable** AZURE_DEVOPS_ORGS **Value** (comma separated list of organisations)
     - **variable** AZURE_DEVOPS_BACKUPS **Value** (Number of backups to keep for each repo)
     - **variable** BITBUCKET_USER **Value**
     - **variable** BITBUCKET_KEY **Value**
