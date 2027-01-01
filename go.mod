@@ -7,7 +7,7 @@ toolchain go1.27.5
 require (
 	github.com/go-co-op/gocron/v2 v2.23.2
 	github.com/hashicorp/go-retryablehttp v0.7.8
-	github.com/jonhadfield/githosts-utils/v2 v2.3.8
+	github.com/jonhadfield/githosts-utils/v2 v2.3.9
 	github.com/slack-go/slack v0.36.0
 	github.com/stretchr/testify v1.12.1
 	gitlab.com/tozd/go/errors v0.12.0
