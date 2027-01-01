@@ -1,5 +1,7 @@
 ### Unreleased
 
+### 1.5.11 release 2027-01-01
+
 - Bump githosts-utils to v2.3.9 (verify bundle packs by checksum so backup verification no longer exhausts memory on large repositories)
 
 ### 1.5.10 release 2026-12-30
